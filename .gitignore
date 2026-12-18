@@ -1,0 +1,9 @@
+node_modules/
+.env*
+!.env.example
+.vercel/
+.work/
+*.log
+.DS_Store
+Api.txt
+Gemini_Generated_Image_*.png

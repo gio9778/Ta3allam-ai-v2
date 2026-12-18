@@ -1,0 +1,16 @@
+{
+  "name": "ta3allam-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "تعلّم AI — مساعدك الذكي في المدرسة",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-lessons.js",
+    "test": "node tools/test.js",
+    "dev": "node tools/dev-server.js",
+    "check": "node tools/check.js"
+  }
+}

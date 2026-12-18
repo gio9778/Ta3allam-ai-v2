@@ -1,0 +1,16 @@
+{
+  "name": "تعلّم AI — مساعدك الذكي في المدرسة",
+  "short_name": "تعلّم AI",
+  "description": "مساعد مدرسي ذكي لتلاميذ المرحلة الابتدائية: شرح، تلخيص، تمارين واختبارات قصيرة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "assets/logo-ai-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo-ai.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

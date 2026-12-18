@@ -1,0 +1,38 @@
+{
+  "count": 30,
+  "failed": 0,
+  "subjects": [
+    {
+      "id": "arabic",
+      "name": "اللغة العربية",
+      "count": 30
+    },
+    {
+      "id": "french",
+      "name": "الفرنسية",
+      "count": 0
+    },
+    {
+      "id": "islamic",
+      "name": "التربية الإسلامية",
+      "count": 0
+    },
+    {
+      "id": "math",
+      "name": "الرياضيات",
+      "count": 0
+    },
+    {
+      "id": "science",
+      "name": "النشاط العلمي",
+      "count": 0
+    },
+    {
+      "id": "social",
+      "name": "الاجتماعيات",
+      "count": 0
+    }
+  ],
+  "syncedAt": "2026-12-18T18:42:36.364Z",
+  "source": "https://github.com/gio9778/Ta3allam"
+}

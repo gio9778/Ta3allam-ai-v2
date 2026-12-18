@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تعلّم AI | مساعدك الذكي في المدرسة 🤖💙</title>
+  <meta name="description" content="تعلّم AI: مساعد مدرسي ذكي لتلاميذ المرحلة الابتدائية. اشرح الدروس، لخّصها، اختبر نفسك، واسأل عن دروس موقع تعلّم.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-ai-32.png">
+  <link rel="apple-touch-icon" href="assets/logo-ai-192.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">تجاوز إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/chat" aria-label="تعلّم AI — الدردشة">
+        <img src="assets/logo-ai-64.png" alt="شعار تعلّم AI" class="brand-logo" width="46" height="46">
+        <span class="brand-text">
+          <strong>تعلّم <span class="brand-ai-badge">AI</span></strong>
+          <small>Ta3allam AI</small>
+        </span>
+      </a>
+
+      <div class="header-tools">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="الوضع الليلي">🌙</button>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">☰</button>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#/chat" data-nav="chat">الدردشة</a>
+        <a href="#/lessons" data-nav="lessons">دروس الموقع</a>
+        <a href="#/about" data-nav="about">عن تعلّم AI</a>
+        <a class="nav-home" href="https://gio9778.github.io/Ta3allam/" rel="noopener">🏠 موقع تعلّم الرئيسي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo-ai-64.png" alt="" width="46" height="46">
+          <div>
+            <strong>تعلّم AI</strong>
+            <p>مساعدك الذكي في المدرسة 🤖💙</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="روابط تعلّم AI">
+          <a href="#/chat">الدردشة</a>
+          <a href="#/lessons">دروس الموقع</a>
+          <a href="#/about">عن تعلّم AI</a>
+          <a href="https://gio9778.github.io/Ta3allam/" rel="noopener">🏠 موقع تعلّم الرئيسي</a>
+        </nav>
+      </div>
+      <p class="footer-credit">صُنع بـ 💙 بواسطة <strong>Rayane Belfatmi</strong> — شكراً للأستاذ إسماعيل على الدروس.</p>
+    </div>
+  </footer>
+
+  <nav class="ai-tabbar" aria-label="التنقل السريع">
+    <a href="#/chat" data-tab="chat"><span class="ico" aria-hidden="true">💬</span><span>الدردشة</span></a>
+    <a href="#/lessons" data-tab="lessons"><span class="ico" aria-hidden="true">📚</span><span>الدروس</span></a>
+    <a href="#/about" data-tab="about"><span class="ico" aria-hidden="true">🤖</span><span>عن تعلّم AI</span></a>
+    <a href="https://gio9778.github.io/Ta3allam/" rel="noopener"><span class="ico" aria-hidden="true">🏠</span><span>الموقع الرئيسي</span></a>
+  </nav>
+
+  <button type="button" class="to-top" id="toTop" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">↑</button>
+  <div id="toast" class="ai-toast" role="status" aria-live="polite"></div>
+
+  <script src="knowledge/lessons-index.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/lessons-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
