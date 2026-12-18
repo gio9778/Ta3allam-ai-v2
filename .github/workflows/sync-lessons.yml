@@ -1,0 +1,50 @@
+name: Sync lessons
+
+on:
+  schedule:
+    # Every Monday at 03:00 UTC
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-lessons
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Ta3allam AI
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install pdftotext (Poppler)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Sync lesson knowledge from the official Ta3allam repo
+        run: npm run sync
+
+      - name: Run checks
+        run: npm run check
+
+      - name: Commit generated lesson files if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server-data/lessons.js knowledge/lessons-index.js knowledge/meta.json
+          if git diff --cached --quiet; then
+            echo "No lesson changes to commit."
+          else
+            git commit -m "Sync lessons"
+            git push
+          fi
