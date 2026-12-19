@@ -9,6 +9,7 @@
   },
   "scripts": {
     "sync": "node scripts/sync-lessons.js",
+    "sync:ocr": "node scripts/add-ocr-lessons.js",
     "test": "node tools/test.js",
     "dev": "node tools/dev-server.js",
     "check": "node tools/check.js"

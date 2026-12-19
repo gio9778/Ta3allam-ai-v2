@@ -1,38 +1,51 @@
 {
-  "count": 30,
+  "count": 203,
   "failed": 0,
+  "ocrLessons": [
+    "arabic-37",
+    "arabic-38",
+    "arabic-39",
+    "arabic-40",
+    "arabic-42",
+    "french-49",
+    "french-50",
+    "islamic-29",
+    "islamic-32",
+    "math-21",
+    "social-32"
+  ],
   "subjects": [
     {
       "id": "arabic",
       "name": "اللغة العربية",
-      "count": 30
+      "count": 43
     },
     {
       "id": "french",
       "name": "الفرنسية",
-      "count": 0
+      "count": 52
     },
     {
       "id": "islamic",
       "name": "التربية الإسلامية",
-      "count": 0
+      "count": 32
     },
     {
       "id": "math",
       "name": "الرياضيات",
-      "count": 0
+      "count": 24
     },
     {
       "id": "science",
       "name": "النشاط العلمي",
-      "count": 0
+      "count": 20
     },
     {
       "id": "social",
       "name": "الاجتماعيات",
-      "count": 0
+      "count": 32
     }
   ],
-  "syncedAt": "2026-12-18T18:42:36.364Z",
+  "syncedAt": "2026-12-19T18:25:53.940Z",
   "source": "https://github.com/gio9778/Ta3allam"
 }

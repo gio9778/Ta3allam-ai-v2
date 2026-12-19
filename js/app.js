@@ -2,7 +2,7 @@
 (function (g) {
   "use strict";
   var AI = (g.TA3ALLAM_AI = g.TA3ALLAM_AI || {});
-  var official = "https://gio9778.github.io/Ta3allam/";
+  var official = "https://ta3allam-five.vercel.app/#/";
   var app = null;
 
   function aboutHtml() {
@@ -37,7 +37,7 @@
         "</div>" +
         '<div class="ai-thanks-card">' +
           '<div class="ai-thanks-icon" aria-hidden="true">🌟</div>' +
-          "<div><strong>شكر خاص</strong><p>شكراً للأستاذ <strong>إسماعيل</strong> على الدروس. 💙</p></div>" +
+          "<div><strong>شكر خاص</strong><p>شكراً لكل من ساعد في وضع الدروس. 💙</p></div>" +
         "</div>" +
         '<div class="ai-about-actions">' +
           '<a class="btn btn-primary" href="' + official + '" rel="noopener">🏠 زيارة موقع تعلّم الرئيسي</a>' +

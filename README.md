@@ -5,9 +5,9 @@
 موقع عربي بسيط (RTL) لتلاميذ المرحلة الابتدائية، خاصة المستوى السادس، مرتبط بموقع **تعلّم** الرسمي.
 يسأل التلميذ بالعربية، فيجيب **تعلّومة** من دروس الموقع الرسمي أولاً، ويشرح ويلخّص ويختبر ويعطي تمارين.
 
-- مستودع هذا المشروع: <https://github.com/gio9778/Ta3allam-ai>
-- الموقع الرسمي: <https://github.com/gio9778/Ta3allam> — <https://gio9778.github.io/Ta3allam/>
-- العنوان المتوقع على Vercel: <https://ta3allam-ai.vercel.app/> (لم يتم النشر في هذا العمل)
+- مستودع هذا المشروع: <https://github.com/gio9778/Ta3allam-ai-v2>
+- الموقع الرسمي: <https://github.com/gio9778/Ta3allam> — <https://ta3allam-five.vercel.app/#/>
+- العنوان المتوقع على Vercel: <https://ta3allam-ai-v2.vercel.app/> (يُنشر من المستودع أعلاه؛ أضف المفتاح في Vercel)
 
 ## ما هو تعلّم AI؟
 
@@ -77,10 +77,10 @@ api/chat.js  ──►  lib/rate-limit.js
 | المتغير | مطلوب | الافتراضي | الوظيفة |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | نعم للوضع الحقيقي | — | مفتاح Gemini (Google AI Studio). على Vercel فقط، ومحلياً في `.env.local`. |
-| `GEMINI_MODEL` | لا | `gemini-3.5-flash` | اسم النموذج. أسماء النماذج تتغير، لذلك هو متغير بيئة. |
+| `GEMINI_MODEL` | لا | `gemini-3.5-flash-lite` | اسم النموذج. النموذج الافتراضي سريع ومُجرَّب فعلياً. البديل الأقوى والأبطأ: `gemini-3.5-flash`. |
 | `AI_ENABLED` | لا | `true` | مفتاح إيقاف. `false` يعرض رسالة صيانة لطيفة. |
 | `ALLOWED_ORIGINS` | مستحسن | — | قائمة أصول مسموحة مفصولة بفواصل. روابط Vercel و localhost مسموحة أيضاً. لا نجمية. |
-| `SITE_URL` | لا | `https://gio9778.github.io/Ta3allam/` | رابط الموقع الرسمي لروابط المصادر. |
+| `SITE_URL` | لا | `https://ta3allam-five.vercel.app/#/` | رابط الموقع الرسمي لروابط المصادر. |
 | `RATE_PER_MINUTE` | لا | `8` | حد الطلبات في الدقيقة لكل IP. |
 | `RATE_PER_DAY` | لا | `80` | حد الطلبات في اليوم لكل IP. |
 | `DAILY_MAX_REQUESTS` | لا | `2000` | حد يومي عام لكل الموقع. |
@@ -147,26 +147,35 @@ git push
 ## How to deploy (English)
 
 1. Go to <https://vercel.com> → **Add New…** → **Project**.
-2. Import the GitHub repo **gio9778/Ta3allam-ai** (branch `main`).
+2. Import the GitHub repo **gio9778/Ta3allam-ai-v2** (branch `main`).
 3. Framework Preset: **Other**. Leave Build Command and Output Directory empty (static root + `api/`).
 4. Open **Environment Variables** and add:
 
    | Name | Value |
    | --- | --- |
    | `GEMINI_API_KEY` | your Gemini API key (adult owner only; never commit it) |
-   | `GEMINI_MODEL` | `gemini-3.5-flash` (optional; change if the model name changes) |
+   | `GEMINI_MODEL` | `gemini-3.5-flash-lite` (optional; stronger+slower: `gemini-3.5-flash`) |
    | `AI_ENABLED` | `true` |
-   | `ALLOWED_ORIGINS` | `https://ta3allam-ai.vercel.app` (or your real Vercel URL) |
-   | `SITE_URL` | `https://gio9778.github.io/Ta3allam/` |
+   | `ALLOWED_ORIGINS` | `https://ta3allam-ai-v2.vercel.app` (or your real Vercel URL) |
+   | `SITE_URL` | `https://ta3allam-five.vercel.app/#/` |
 
    Optional: `RATE_PER_MINUTE`, `RATE_PER_DAY`, `DAILY_MAX_REQUESTS`,
    `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`.
    Do **not** set `MOCK_AI=1` in production.
 5. Click **Deploy**. Vercel serves the static files and `api/chat.js` as a Node.js function (`node >= 20`).
-6. After the first deploy, confirm the real URL. If it is not `https://ta3allam-ai.vercel.app/`:
+6. After the first deploy, confirm the real URL. If it is not `https://ta3allam-ai-v2.vercel.app/`:
    - set `ALLOWED_ORIGINS` to the real URL in Vercel and redeploy;
    - update `AI_URL` in the official repo file `data/config.js` (one place), commit and push;
    - update `SITE_URL` if the official site address changed.
+
+### Troubleshooting: "404 DEPLOYMENT_NOT_FOUND"
+
+If `ta3allam-ai-v2.vercel.app` shows **404 DEPLOYMENT_NOT_FOUND**, Vercel has no deployment for that project name yet. Check in this order:
+
+1. The GitHub repo `gio9778/Ta3allam-ai-v2` must contain the code (branch `main`). An empty repo cannot deploy.
+2. In Vercel, the project must exist and have a successful **Production** deployment (Deployments tab → latest status **Ready**). A failed first deployment also shows this error.
+3. The project **name** sets the URL: name `ta3allam-ai-v2` → `https://ta3allam-ai-v2.vercel.app/`. Any other name gives a different URL — open the project's **Visit** button to see the real one.
+4. After a successful deploy, open `https://YOUR-URL/api/health` — it must return `"ok": true` and `"hasGeminiKey": true`. If `hasGeminiKey` is `false`, add `GEMINI_API_KEY` in Settings → Environment Variables and redeploy.
 
 ### How to get a Gemini API key (adult only)
 
@@ -227,4 +236,4 @@ friendly Arabic maintenance message and never calls Gemini.
 
 **لا يوجد مفتاح API مخزَّن في أي من المستودعين، ولا يوجد أي محتوى درس مكتوب يدوياً.**
 
-صُنع بـ 💙 بواسطة Rayane Belfatmi — شكراً للأستاذ إسماعيل على الدروس.
+صُنع بـ 💙 بواسطة Rayane Belfatmi.

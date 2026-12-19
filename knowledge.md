@@ -8,10 +8,10 @@ Ta3allam AI (تعلّم AI) is an Arabic RTL static site plus one Vercel serverl
 It helps primary school students (mainly grade 6, age 10–12) understand the lessons of the
 official Ta3allam site. The mascot is تعلّومة. Tagline: «مساعدك الذكي في المدرسة 🤖💙».
 
-- Repo: https://github.com/gio9778/Ta3allam-ai (branch `main`)
+- Repo: https://github.com/gio9778/Ta3allam-ai-v2 (branch `main`)
 - Official site repo: https://github.com/gio9778/Ta3allam
-- Official site URL (configured): https://gio9778.github.io/Ta3allam/
-- Expected Vercel URL: https://ta3allam-ai.vercel.app/ (not deployed by this work)
+- Official site URL (configured): https://ta3allam-five.vercel.app/#/
+- Expected Vercel URL: https://ta3allam-ai-v2.vercel.app/ (not deployed by this work)
 - No framework, no npm dependencies, no build step.
 
 ## Stack and structure
@@ -83,10 +83,10 @@ The official repo differs from the original brief:
 | Name | Required | Default | Notes |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | yes (real mode) | — | Server only. Local: `.env.local` (gitignored). Vercel: Project Settings → Environment Variables. |
-| `GEMINI_MODEL` | no | `gemini-3.5-flash` | Model names change; keep it in env. |
+| `GEMINI_MODEL` | no | `gemini-3.5-flash-lite` | Fast default, verified working. Stronger/slower: `gemini-3.5-flash`. Model names change; keep it in env. |
 | `AI_ENABLED` | no | `true` | Kill switch. `false` → friendly maintenance message. |
 | `ALLOWED_ORIGINS` | recommended | — | Comma list of allowed browser origins. Vercel deployment URLs and localhost are also allowed. No wildcard. |
-| `SITE_URL` | no | `https://gio9778.github.io/Ta3allam/` | Official site used for source links. |
+| `SITE_URL` | no | `https://ta3allam-five.vercel.app/#/` | Official site used for source links. |
 | `RATE_PER_MINUTE` | no | `8` | Per IP. |
 | `RATE_PER_DAY` | no | `80` | Per IP. |
 | `DAILY_MAX_REQUESTS` | no | `2000` | Global daily cap. |
@@ -186,10 +186,10 @@ morocco/countries→social, animals→science; others open the AI home).
 ## Deploy notes and compliance
 
 - Not deployed to Vercel by this work; no secrets were created or set.
-- Vercel: import `gio9778/Ta3allam-ai`, Framework Preset `Other`, add env vars, Deploy.
+- Vercel: import `gio9778/Ta3allam-ai-v2`, Framework Preset `Other`, add env vars, Deploy.
   Set `ALLOWED_ORIGINS` to the real Vercel URL. Set `GEMINI_API_KEY` only in Vercel (and local
   `.env.local` for tests).
-- After deploy, if the real URL differs from `https://ta3allam-ai.vercel.app/`, update `AI_URL`
+- After deploy, if the real URL differs from `https://ta3allam-ai-v2.vercel.app/`, update `AI_URL`
   in `.work/ta3allam-site/data/config.js` (one line), commit and push.
 - **Compliance:** Google Gemini API terms have age/use rules (18+ users; no API Clients directed
   at or likely accessed by under-18s). On the free quota Google may use content to improve its
@@ -202,8 +202,9 @@ morocco/countries→social, animals→science; others open the AI home).
 
 - Git author identity was missing; local repos use `Ta3allam <ta3allam@users.noreply.github.com>`
   derived from the official repo author. Change it if you want a different author.
-- Gemini default `gemini-3.5-flash` follows the brief/current quickstart; override with `GEMINI_MODEL`.
+- Gemini default `gemini-3.5-flash-lite` (fast, verified with a real call); override with `GEMINI_MODEL` (`gemini-3.5-flash` is stronger but slower). `gemini-2.5-flash` returns 404 for new API keys.
 - The official live URL returned "Site not found" from GitHub Pages during QA (API said no Pages
   site). The URL is still used as configured; enable Pages or update `SITE_URL`/links if needed.
-- Real Gemini call was not verified end-to-end from this machine (network timeouts); tests use mock.
+- Real Gemini call VERIFIED end-to-end (handler test + HTTP dev server + browser chat all returned streamed Arabic answers with sources). Occasional slow Gemini responses can still hit the 45s provider timeout; the UI shows a friendly error then.
+- Lesson sync: 203/203 lessons (1388 chunks). 11 scanned-PDF lessons come from local Windows OCR text in `.work/ocr-text/` (may contain errors) via `npm run sync:ocr`; the weekly GitHub Action runs `npm run sync` only and has no OCR files, so it would drop those 11 back to 192 — do not auto-commit its result without re-running the OCR step locally.
 - `Api.txt` and the source logo image are local only and ignored by git.

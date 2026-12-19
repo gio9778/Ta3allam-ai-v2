@@ -241,7 +241,6 @@ await test("prompt contains the main rules from the spec", () => {
     "not a human",
     "Rayane Belfatmi",
     "Jawhara Darwa",
-    "الأستاذ إسماعيل",
     "Darija",
     "French",
     "Never offer English lessons",

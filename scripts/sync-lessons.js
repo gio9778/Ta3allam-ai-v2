@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WORK = path.join(ROOT, ".work");
 const CACHE_PDFS = path.join(WORK, "pdfs");
-const SITE = process.env.SITE_URL || "https://gio9778.github.io/Ta3allam/";
+const SITE = process.env.SITE_URL || "https://ta3allam-five.vercel.app/#/";
 const RAW = "https://raw.githubusercontent.com/gio9778/Ta3allam/main";
 const OFFICIAL = "https://github.com/gio9778/Ta3allam.git";
 const BIDI = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
@@ -184,7 +184,15 @@ function makeKeyPoints(text, title) {
   return picked.slice(0, 8);
 }
 
-function buildLesson(l, subject, rawText) {
+export function lessonUrl(id) {
+  let base = SITE;
+  if (base.endsWith("#/")) base = base.slice(0, -2);
+  else if (base.endsWith("#")) base = base.slice(0, -1);
+  if (!base.endsWith("/")) base += "/";
+  return base + "#/lesson/" + encodeURIComponent(id);
+}
+
+export function buildLesson(l, subject, rawText) {
   const title = String(l.title || "").trim();
   const text = cleanPdfText(rawText, { subjectName: subject.name, title });
   return {
@@ -196,7 +204,7 @@ function buildLesson(l, subject, rawText) {
     summary: makeSummary(text, title),
     keyPoints: makeKeyPoints(text, title),
     text,
-    url: SITE + "#/lesson/" + encodeURIComponent(l.id),
+    url: lessonUrl(l.id),
     pages: l.pages || 0,
   };
 }
@@ -213,14 +221,25 @@ async function main() {
   const only = process.argv.includes("--limit") ? Number(process.argv[process.argv.indexOf("--limit") + 1]) : 0;
   const list = only > 0 ? data.lessons.slice(0, only) : data.lessons;
   const lessons = [];
+  const ocrLessons = [];
   let failed = 0;
   for (const l of list) {
     const subject = subjectById.get(l.subject) || { id: l.subject, name: l.subject, icon: "📘", color: "#2563eb" };
     try {
       const pdf = await ensurePdf(source, l);
-      const raw = run("pdftotext", ["-enc", "UTF-8", pdf, "-"]);
+      let raw = run("pdftotext", ["-enc", "UTF-8", pdf, "-"]);
       const text = cleanPdfText(raw, { subjectName: subject.name, title: l.title });
-      if (text.length < 30) throw new Error("extracted text is too short");
+      if (text.length < 30) {
+        // Scanned PDFs have no text layer. Fall back to local OCR text when present.
+        const ocrFile = path.join(WORK, "ocr-text", `${l.id}.txt`);
+        const ocrRaw = fs.existsSync(ocrFile) ? fs.readFileSync(ocrFile, "utf8") : "";
+        if (cleanPdfText(ocrRaw, { subjectName: subject.name, title: l.title }).length < 30) {
+          throw new Error("extracted text is too short and no OCR fallback found");
+        }
+        log(`OCR fallback for ${l.id} (scanned PDF, OCR text may contain errors)`);
+        ocrLessons.push(l.id);
+        raw = ocrRaw;
+      }
       const built = buildLesson(l, subject, raw);
       lessons.push(built);
       if (lessons.length % 20 === 0) log(`Processed ${lessons.length}/${list.length}`);
@@ -258,7 +277,7 @@ async function main() {
     "utf8",
   );
 
-  const meta = { count: lessons.length, failed, subjects: subjects.map((s) => ({ id: s.id, name: s.name, count: counts[s.id] || 0 })), syncedAt, source: "https://github.com/gio9778/Ta3allam" };
+  const meta = { count: lessons.length, failed, ocrLessons, subjects: subjects.map((s) => ({ id: s.id, name: s.name, count: counts[s.id] || 0 })), syncedAt, source: "https://github.com/gio9778/Ta3allam" };
   fs.writeFileSync(path.join(ROOT, "knowledge", "meta.json"), JSON.stringify(meta, null, 2) + "\n", "utf8");
 
   log(`Synced ${lessons.length} lessons (${failed} failed).`);
