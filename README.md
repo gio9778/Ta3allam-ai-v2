@@ -146,6 +146,12 @@ git push
 
 ## How to deploy (English)
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgio9778%2FTa3allam-ai-v2&project-name=ta3allam-ai-v2&env=GEMINI_API_KEY,GEMINI_MODEL,AI_ENABLED,ALLOWED_ORIGINS)
+
+One-click link: <https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgio9778%2FTa3allam-ai-v2&project-name=ta3allam-ai-v2&env=GEMINI_API_KEY,GEMINI_MODEL,AI_ENABLED,ALLOWED_ORIGINS>
+
+Fill the env fields: `GEMINI_API_KEY` = your key, `GEMINI_MODEL` = `gemini-3.5-flash-lite`, `AI_ENABLED` = `true`, `ALLOWED_ORIGINS` = `https://ta3allam-ai-v2.vercel.app`. If the project name is already taken in your account, Vercel will offer another name — use the **Visit** URL after deploying.
+
 1. Go to <https://vercel.com> → **Add New…** → **Project**.
 2. Import the GitHub repo **gio9778/Ta3allam-ai-v2** (branch `main`).
 3. Framework Preset: **Other**. Leave Build Command and Output Directory empty (static root + `api/`).
